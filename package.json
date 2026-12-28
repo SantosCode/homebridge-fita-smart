@@ -1,0 +1,1 @@
+{"description":"Fita Smart (Tuya dd, datapoints customizados via thing-model) como Lightbulb HomeKit com cor","engines":{"homebridge":">=1.6.0","node":">=18"},"keywords":["homebridge-plugin"],"main":"index.js","name":"homebridge-fita-smart","version":"1.0.0"}
