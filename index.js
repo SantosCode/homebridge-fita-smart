@@ -139,6 +139,19 @@ class FitaSmartAccessory {
     this.service.getCharacteristic(Characteristic.Saturation)
       .onGet(() => this.state.saturation)
       .onSet((v) => { this.state.saturation = v; this._queueColor(); });
+    // A ponte Matter exige colorTemperatureMireds válido em lâmpada colorida;
+    // sem esta característica ela quebra na inicialização (conformance).
+    this.state.colorTemperature = 370;
+    this.service.getCharacteristic(Characteristic.ColorTemperature)
+      .setProps({ minValue: 140, maxValue: 500 })
+      .onGet(() => this.state.colorTemperature)
+      .onSet((v) => {
+        this.state.colorTemperature = v;
+        // Temperatura de cor vira branco: saturação 0 na cor atual.
+        this.state.saturation = 0;
+        this.service.updateCharacteristic(Characteristic.Saturation, 0);
+        this._queueColor();
+      });
 
     this.info = new Service.AccessoryInformation()
       .setCharacteristic(Characteristic.Manufacturer, 'Tuya')
